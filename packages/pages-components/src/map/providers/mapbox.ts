@@ -4,20 +4,24 @@ import { ProviderMap, ProviderMapOptions } from "../providerMap.js";
 import { HTMLProviderPin, ProviderPinOptions } from "../providerPin.js";
 import { Map } from "../map.js";
 import type { Map as MapType, Marker as MarkerType } from "mapbox-gl";
-import mapboxgl from "mapbox-gl";
+
+type MapboxRuntime = typeof import("mapbox-gl").default;
+
+// Map and pin construction requires the provider to finish loading first.
+let npmMapbox: MapboxRuntime;
 
 // GENERATOR TODO: call map resize method when hidden/shown (CoreBev, used to be done in Core.js)
 
 // Map Class
 
 class MapboxMap extends ProviderMap {
-  instance: typeof mapboxgl;
+  instance: MapboxRuntime;
   map?: MapType;
   constructor(options: ProviderMapOptions) {
     super(options);
 
     const mapboxInstance =
-      (options?.iframeWindow as Window & { mapboxgl?: typeof mapboxgl })?.mapboxgl ?? mapboxgl;
+      (options?.iframeWindow as Window & { mapboxgl?: MapboxRuntime })?.mapboxgl ?? npmMapbox;
     this.instance = mapboxInstance;
 
     if (options.wrapper) {
@@ -103,7 +107,7 @@ class MapboxPin extends HTMLProviderPin {
 
     if (this._wrapper) {
       this._wrapper.style.position = "relative";
-      this.pin = new mapboxgl.Marker({
+      this.pin = new npmMapbox.Marker({
         anchor: "top-left",
         element: this._wrapper,
       });
@@ -114,7 +118,7 @@ class MapboxPin extends HTMLProviderPin {
    * {@inheritDoc HTMLProviderPin.setCoordinate}
    */
   setCoordinate(coordinate: Coordinate) {
-    this.pin?.setLngLat(new mapboxgl.LngLat(coordinate.longitude, coordinate.latitude));
+    this.pin?.setLngLat(new npmMapbox.LngLat(coordinate.longitude, coordinate.latitude));
   }
 
   /**
@@ -144,30 +148,41 @@ class MapboxPin extends HTMLProviderPin {
  * options.version='v1.13.0' - API version
  * @see ProviderLoadFunction
  */
-function load(resolve: () => void, _: () => void, _apiKey: string, { version = "v1.13.0" } = {}) {
+function load(
+  resolve: () => void,
+  reject: () => void,
+  _apiKey: string,
+  { version = "v1.13.0" } = {}
+) {
   const baseUrl = `https://api.mapbox.com/mapbox-gl-js/${version}/mapbox-gl`;
+  const scriptLoaded = new Promise<void>((onLoad) => {
+    const mapStyle = document.createElement("link");
+    mapStyle.rel = "stylesheet";
+    mapStyle.href = baseUrl + ".css";
 
-  const mapStyle = document.createElement("link");
-  mapStyle.rel = "stylesheet";
-  mapStyle.href = baseUrl + ".css";
+    const mapScript = document.createElement("script");
+    mapScript.src = baseUrl + ".js";
+    mapScript.onload = () => onLoad();
 
-  const mapScript = document.createElement("script");
-  mapScript.src = baseUrl + ".js";
-  mapScript.onload = () => {
+    document.head.appendChild(mapStyle);
+    document.head.appendChild(mapScript);
+  });
+
+  void Promise.all([import("mapbox-gl"), scriptLoaded]).then(([{ default: mapboxgl }]) => {
+    // NodeNext types the dynamic default as the Mapbox declaration namespace.
+    npmMapbox = mapboxgl as unknown as MapboxRuntime;
     resolve();
-  };
-
-  document.head.appendChild(mapStyle);
-  document.head.appendChild(mapScript);
+  }, reject);
 }
 
 // Exports
 
-const MapboxMaps = new MapProviderOptions()
-  .withLoadFunction(load)
-  .withMapClass(MapboxMap)
-  .withPinClass(MapboxPin)
-  .withProviderName("Mapbox")
-  .build();
+const MapboxMaps = /* @__PURE__ */ (() =>
+  new MapProviderOptions()
+    .withLoadFunction(load)
+    .withMapClass(MapboxMap)
+    .withPinClass(MapboxPin)
+    .withProviderName("Mapbox")
+    .build())();
 
 export { MapboxMaps };
