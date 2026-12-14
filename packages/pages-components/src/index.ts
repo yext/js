@@ -1,2 +1,2 @@
-export * from "./components/index.js";
-export * from "./map/index.js";
+export * from "./core.js";
+export { MapboxMaps } from "./map/providers/mapbox.js";

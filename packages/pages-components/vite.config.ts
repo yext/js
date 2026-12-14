@@ -8,9 +8,12 @@ export default defineConfig(() => ({
   plugins: [react(), dts()],
   build: {
     lib: {
-      entry: path.resolve(__dirname, "src/index.ts"),
+      entry: {
+        index: path.resolve(__dirname, "src/index.ts"),
+        core: path.resolve(__dirname, "src/core.ts"),
+      },
       name: "pages-components",
-      fileName: "index",
+      fileName: (_format, entryName) => `${entryName}.js`,
       formats: ["es"] as LibraryFormats[], // typescript is unhappy without this forced type definition
     },
     rollupOptions: {
@@ -44,7 +47,7 @@ const dts = (): Plugin => ({
       return;
     }
 
-    exec("tsup src/index.ts --format esm --dts-only", (err) => {
+    exec("tsup --format esm --dts-only", (err) => {
       if (err) {
         throw new Error("Failed to generate declaration files");
       }
