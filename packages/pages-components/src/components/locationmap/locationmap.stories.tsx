@@ -3,6 +3,7 @@ import { Meta } from "@storybook/react";
 import { LocationMap } from "./index.js";
 import { getDirections } from "../address/methods.js";
 import { MapProviderOption } from "../address/types.js";
+import { GoogleMaps } from "../../map/google.js";
 
 const meta: Meta<typeof LocationMap> = {
   title: "components/LocationMap",
@@ -23,7 +24,11 @@ const sampleAddress = {
 
 export const Map_With_Default_Icon = () => {
   return (
-    <LocationMap clientKey="gme-yextinc" coordinate={{ latitude: 38.8974, longitude: -77.0638 }} />
+    <LocationMap
+      provider={GoogleMaps}
+      clientKey="gme-yextinc"
+      coordinate={{ latitude: 38.8974, longitude: -77.0638 }}
+    />
   );
 };
 
@@ -31,7 +36,11 @@ export const Map_With_Default_Icon = () => {
 
 export const Map_With_No_Link = () => {
   return (
-    <LocationMap clientKey="gme-yextinc" coordinate={{ latitude: 38.8974, longitude: -77.0638 }}>
+    <LocationMap
+      provider={GoogleMaps}
+      clientKey="gme-yextinc"
+      coordinate={{ latitude: 38.8974, longitude: -77.0638 }}
+    >
       <svg width="30" height="38" fill="#F46036" viewBox="0 0 30 38">
         <path
           x="50%"
@@ -46,6 +55,7 @@ export const Map_With_No_Link = () => {
 export const Map_With_Link = () => {
   return (
     <LocationMap
+      provider={GoogleMaps}
       clientKey="gme-yextinc"
       coordinate={{ latitude: 38.8974, longitude: -77.0638 }}
       pinUrl="https://yext.com"
@@ -71,6 +81,7 @@ export const Map_With_Hover_State = () => {
 
   return (
     <LocationMap
+      provider={GoogleMaps}
       clientKey="gme-yextinc"
       coordinate={{ latitude: 40.74237, longitude: -73.99211 }}
       onHover={handleHover}
@@ -107,6 +118,7 @@ export const Map_With_Hover_State = () => {
 export const Map_With_Directions_Link = () => {
   return (
     <LocationMap
+      provider={GoogleMaps}
       clientKey="gme-yextinc"
       coordinate={{ latitude: 40.74237, longitude: -73.99211 }}
       pinUrl={getDirections(sampleAddress, [], undefined, {

@@ -36,7 +36,7 @@ export interface MapProps {
   };
   panHandler?: PanHandler;
   panStartHandler?: PanStartHandler;
-  provider?: MapProvider;
+  provider: MapProvider;
   providerOptions?: { [key: string]: any };
   singleZoom?: number;
   iframeId?: string;
