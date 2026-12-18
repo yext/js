@@ -262,6 +262,9 @@ class HTMLProviderPin extends ProviderPin {
     });
 
     this._pinAlt.innerText = srText;
+    if (this._pinEl.localName === "button") {
+      this._pinEl.setAttribute("aria-label", srText);
+    }
   }
 }
 

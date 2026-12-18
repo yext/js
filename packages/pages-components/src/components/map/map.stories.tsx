@@ -2,6 +2,7 @@ import React, { useRef, useState } from "react";
 import { Meta, StoryFn } from "@storybook/react";
 import { Map, Marker, Coordinate as CoordinateType } from "./index.js";
 import { MAP_MULTIPLE_LOCATIONS } from "./sampleData.js";
+import { GoogleMaps } from "../../map/google.js";
 import { Map as MapType } from "../../map/map.js";
 
 const meta: Meta<typeof Map> = {
@@ -19,6 +20,7 @@ const Template: StoryFn<typeof Map> = (args) => <Map {...args} />;
 
 export const Simple_Map: StoryFn<typeof Map> = Template.bind({});
 Simple_Map.args = {
+  provider: GoogleMaps,
   clientKey: "gme-yextinc",
 };
 
@@ -26,7 +28,7 @@ Simple_Map.args = {
 
 export const Map_With_Marker = () => {
   return (
-    <Map clientKey="gme-yextinc">
+    <Map provider={GoogleMaps} clientKey="gme-yextinc">
       <Marker
         id="1"
         onClick={() => window.open("https://yext.com", "_blank")}
@@ -53,6 +55,7 @@ export const Map_With_Current_Center_And_Zoom = () => {
 
   return (
     <Map
+      provider={GoogleMaps}
       clientKey="gme-yextinc"
       defaultZoom={5}
       defaultCenter={{ latitude: 37.83, longitude: -77.58 }}
@@ -82,6 +85,7 @@ export const Multiple_Maps = () => {
   return (
     <div>
       <Map
+        provider={GoogleMaps}
         clientKey="gme-yextinc"
         bounds={[{ latitude: 38.8974, longitude: -77.0638 }]}
         singleZoom={16}
@@ -89,6 +93,7 @@ export const Multiple_Maps = () => {
         <Marker id="1" coordinate={{ latitude: 38.8974, longitude: -77.0638 }} />
       </Map>
       <Map
+        provider={GoogleMaps}
         clientKey="gme-yextinc"
         defaultCenter={{ latitude: 38.8974, longitude: -77.0638 }}
         defaultZoom={16}
@@ -103,7 +108,7 @@ export const Multiple_Maps = () => {
 
 export const Map_With_Inline_Svg = () => {
   return (
-    <Map clientKey="gme-yextinc">
+    <Map provider={GoogleMaps} clientKey="gme-yextinc">
       <Marker id="1" coordinate={{ latitude: 38.8974, longitude: -77.0638 }}>
         <svg width="30" height="38" fill="#F46036" viewBox="0 0 30 38">
           <path
@@ -123,7 +128,7 @@ export const Map_With_Single_Interactive_Marker = () => {
   const [hovered, setHovered] = useState("");
 
   return (
-    <Map clientKey="gme-yextinc">
+    <Map provider={GoogleMaps} clientKey="gme-yextinc">
       <Marker
         coordinate={{ latitude: 38.8954, longitude: -77.0698 }}
         id="123"
@@ -155,6 +160,7 @@ export const Map_With_Multiple_Interactive_Markers = () => {
 
   return (
     <Map
+      provider={GoogleMaps}
       bounds={MAP_MULTIPLE_LOCATIONS.map((location) => location.coordinate)}
       clientKey="gme-yextinc"
     >

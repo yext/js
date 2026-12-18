@@ -1,12 +1,14 @@
 import { describe, it, expect } from "vitest";
 import { render, screen } from "@testing-library/react";
 import { LocationMap } from "./index.js";
-import { MapboxMaps } from "../../map/providers/mapbox.js";
+import { GoogleMaps } from "../../map/google.js";
+import { MapboxMaps } from "../../map/mapbox.js";
 
 describe("LocationMap", () => {
   it("renders with Google Maps", async () => {
     render(
       <LocationMap
+        provider={GoogleMaps}
         clientKey="gme-yextinc"
         coordinate={{ latitude: 38.8974, longitude: -97.0638 }}
       />

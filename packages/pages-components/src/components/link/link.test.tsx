@@ -44,7 +44,7 @@ describe("Link", () => {
   });
 });
 
-vi.mock("../../components/analytics", () => {
+vi.mock("../analytics/hooks.js", () => {
   return {
     useAnalytics: () => {
       return {

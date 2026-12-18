@@ -2,6 +2,7 @@ import type { Preview } from "@storybook/react";
 import { runOnly } from "./wcagConfig.ts";
 import { DateTime, Settings } from "luxon";
 import { useCallback, useEffect, useRef } from "react";
+import "../src/index.css";
 
 const preview: Preview = {
   parameters: {
