@@ -12,7 +12,6 @@ import type {
   TooltipsRefItem,
 } from "./types.js";
 import c from "classnames";
-import "./debugger.css";
 
 declare global {
   interface Window {

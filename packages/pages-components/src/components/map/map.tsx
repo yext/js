@@ -1,6 +1,5 @@
 import React, { createContext, useContext, useEffect, useRef, useState } from "react";
 import classnames from "classnames";
-import { GoogleMaps } from "../../map/providers/google.js";
 import { Map as MapType, MapOptions } from "../../map/map.js";
 import { GeoBounds } from "../../map/geoBounds.js";
 import { Coordinate } from "../../map/coordinate.js";
@@ -32,7 +31,7 @@ export const Map = ({
   padding = { bottom: 50, left: 50, right: 50, top: 50 },
   panHandler = () => null,
   panStartHandler = () => null,
-  provider = GoogleMaps,
+  provider,
   providerOptions = {},
   singleZoom = 14,
   iframeId,

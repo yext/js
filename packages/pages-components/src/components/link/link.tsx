@@ -1,6 +1,6 @@
 import { forwardRef } from "react";
 import classNames from "classnames";
-import { useAnalytics } from "../analytics/index.js";
+import { useAnalytics } from "../analytics/hooks.js";
 import { determineEvent, resolveAction, resolveCTA } from "./methods.js";
 import type { CTA, LinkProps } from "./types.js";
 import { Action } from "@yext/analytics";

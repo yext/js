@@ -1,6 +1,5 @@
 import React, { useEffect, useLayoutEffect, useState } from "react";
 import c from "classnames";
-import "./hoursTable.css";
 import {
   Day,
   DayOfWeekNames,

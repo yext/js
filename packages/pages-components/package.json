@@ -28,12 +28,42 @@
       "import": "./dist/index.js",
       "default": "./dist/index.js"
     },
+    "./map/baidu": {
+      "types": "./dist/map/baidu.d.ts",
+      "import": "./dist/map/baidu.js",
+      "default": "./dist/map/baidu.js"
+    },
+    "./map/bing": {
+      "types": "./dist/map/bing.d.ts",
+      "import": "./dist/map/bing.js",
+      "default": "./dist/map/bing.js"
+    },
+    "./map/google": {
+      "types": "./dist/map/google.d.ts",
+      "import": "./dist/map/google.js",
+      "default": "./dist/map/google.js"
+    },
+    "./map/leaflet": {
+      "types": "./dist/map/leaflet.d.ts",
+      "import": "./dist/map/leaflet.js",
+      "default": "./dist/map/leaflet.js"
+    },
+    "./map/mapbox": {
+      "types": "./dist/map/mapbox.d.ts",
+      "import": "./dist/map/mapbox.js",
+      "default": "./dist/map/mapbox.js"
+    },
+    "./map/mapquest": {
+      "types": "./dist/map/mapquest.d.ts",
+      "import": "./dist/map/mapquest.js",
+      "default": "./dist/map/mapquest.js"
+    },
     "./style.css": "./dist/index.css"
   },
   "scripts": {
     "dev": "pnpm run storybook",
-    "build:vite": "tsc && vite build",
-    "build": "tsup && pnpm build:css",
+    "build": "pnpm clean && tsc -p tsconfig.build.json && pnpm build:css",
+    "clean": "node -e \"require('node:fs').rmSync('dist', { recursive: true, force: true })\"",
     "build:css": "lightningcss --minify --bundle --targets \">= 0.25%\" src/index.css -o dist/index.css",
     "storybook": "storybook dev -p 6006",
     "build-storybook": "storybook build",
@@ -78,6 +108,7 @@
     "jest-image-snapshot": "^6.4.0",
     "jsdom": "^24.1.0",
     "lightningcss-cli": "^1.30.2",
+    "mapbox-gl": "^3.20.0",
     "picocolors": "^1.1.1",
     "playwright-core": "^1.61.0",
     "postcss": "^8.5.6",
@@ -85,7 +116,6 @@
     "react": "^18.2.0",
     "react-dom": "^18.2.0",
     "storybook": "^8.6.19",
-    "tsup": "^8.5.1",
     "typescript": "^5.3.3",
     "vite": "^5.4.21",
     "vite-tsconfig-paths": "^6.1.1",
@@ -96,6 +126,11 @@
     "mapbox-gl": "^3.20.0",
     "react": "^18.2.0 || ^19.2.3",
     "react-dom": "^18.2.0 || ^19.2.3"
+  },
+  "peerDependenciesMeta": {
+    "mapbox-gl": {
+      "optional": true
+    }
   },
   "engines": {
     "node": "^20 || ^22 || ^24"
